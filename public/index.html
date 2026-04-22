@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today, Dreamt</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Loading state -->
+  <div id="loading">
+    <div class="loading-content">
+      <h1>Today, Dreamt</h1>
+      <p>The dream is forming...</p>
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- Reveal overlay -->
+  <div id="reveal-overlay">
+    <div class="branding" id="branding-date"></div>
+    <div id="dream-countdown"></div>
+    <div class="reveal-card">
+      <p id="headline-text">What news story inspired this dream?</p>
+      <a id="source-link" href="#" target="_blank" rel="noopener" style="display:none"></a>
+      <button id="reveal-btn">Wake up</button>
+      <div id="share-row" class="share-row" style="display:none">
+        <button class="share-btn" id="copy-link-btn">Copy link</button>
+        <a class="share-btn" id="share-x" href="#" target="_blank" rel="noopener">X</a>
+        <a class="share-btn" id="share-bsky" href="#" target="_blank" rel="noopener">Bluesky</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sound toggle -->
+  <button id="sound-toggle" class="sound-toggle playing" aria-label="Toggle sound" style="display:none">
+    <span class="sound-icon" id="sound-icon">&#9835;</span>
+  </button>
+
+  <!-- Archive toggle tab -->
+  <button id="archive-toggle" class="archive-toggle" aria-label="Past dreams">
+    <span class="archive-toggle-icon">&#9776;</span>
+    <span class="archive-toggle-label">archive</span>
+  </button>
+
+  <!-- Archive side panel -->
+  <div id="archive-panel" class="archive-panel">
+    <div class="archive-panel-header">
+      <span class="archive-panel-title">Past dreams</span>
+      <button id="close-archive" class="archive-panel-close">&times;</button>
+    </div>
+    <div id="archive-list" class="archive-list"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

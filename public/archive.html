@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today, Dreamt — Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+</head>
+<body class="archive-page">
+  <h1>Today, Dreamt</h1>
+  <p class="subtitle">An archive of surrealist dreams inspired by science</p>
+  <div id="archive-grid" class="archive-grid"></div>
+  <div class="back-link"><a href="/">Back to today's dream</a></div>
+
+  <script>
+    async function loadArchive() {
+      const grid = document.getElementById("archive-grid");
+
+      try {
+        const res = await fetch("/api/scenes");
+        const dates = await res.json();
+
+        if (dates.length === 0) {
+          grid.innerHTML = "<p style='text-align:center;color:#8a8780'>No dreams yet. The first one is being prepared...</p>";
+          return;
+        }
+
+        for (const date of dates) {
+          const metaRes = await fetch(`/api/scene/${date}`);
+          if (!metaRes.ok) continue;
+          const meta = await metaRes.json();
+
+          const card = document.createElement("a");
+          card.className = "archive-card";
+          card.href = `/dream/${date}`;
+
+          const formattedDate = new Date(date + "T12:00:00").toLocaleDateString("en-US", {
+            weekday: "short", year: "numeric", month: "short", day: "numeric"
+          });
+
+          const img = document.createElement("img");
+          img.src = meta.spriteUrl;
+          img.alt = "Dream of " + date;
+
+          const cardDate = document.createElement("div");
+          cardDate.className = "card-date";
+          cardDate.textContent = formattedDate + " — " + meta.source;
+
+          const cardHeadline = document.createElement("div");
+          cardHeadline.className = "card-headline";
+          cardHeadline.textContent = meta.headline;
+
+          const cardBody = document.createElement("div");
+          cardBody.className = "card-body";
+          cardBody.appendChild(cardDate);
+          cardBody.appendChild(cardHeadline);
+
+          card.appendChild(img);
+          card.appendChild(cardBody);
+          grid.appendChild(card);
+        }
+      } catch (err) {
+        grid.innerHTML = "<p style='text-align:center;color:#8a8780'>Could not load the archive.</p>";
+      }
+    }
+
+    loadArchive();
+  </script>
+</body>
+</html>
